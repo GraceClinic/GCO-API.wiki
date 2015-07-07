@@ -1,12 +1,8 @@
-[[Home Page|Home]]  
-[[Architecture|Architecture]]  
-[[Tools|Tools]]
-
-[[API Reference|API]]
+[[[API Reference|Home]]
 
 API Controllers
 * [[Account Module|Account-API-Index]]
 * More coming soon
 
 Model Definitions
-* comming soon
+* coming soon

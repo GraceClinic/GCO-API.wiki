@@ -1,19 +1,71 @@
-_**Welcome to the Grace Clinic Online project!**_
+### Grace Clinic Online API Documentation
 
-When you are ready to start working on the GCO project in conjunction with GitHub, there are a few things to keep in mind:
+All interaction with the GCO server is done via a [Representational State Transfer \(REST\)](http://en.wikipedia.org/wiki/Representational_state_transfer) request to a [Zend Framework Controller](http://framework.zend.com/manual/1.12/en/manual.html).
 
-1. From GitHub or your IDE (like PHPstorm), select the option to "clone" the repository.
+## Interaction with the API
+Use HTTP Requests with different HTTP Methods
 
-2. Once cloned, please make sure that you exclude any project directories from your IDE before you push changes back into GitHub. For PHPstorm, exclude the entire ".idea/" folder.
+* Get
+* Post
+* Put
+* Delete
 
-3. Cloning the repository results in receipt of a “.gitignore” file in the root of the repository. This has a few global exclude entries for the project. Please let me know of any other entries to add on the global exclude side based on your IDE.
+Each HTTP Verb correlates with [CRUD](http://en.wikipedia.org/wiki/Create,_read,_update_and_delete) principles and MySQL statements cleanly
 
-4. Once you have the repository cloned, the active development branch will show “checked out” in your GUI. That branch name is “Dev”. That is the one you will want to work with. You can copy as a new branch, if you wish to experiment with code without fear of making a mess of the “Dev” branch.
+| CRUD | REST | MYSQL |
+| :---: | :---: | :---: |
+| Create | POST | INSERT |
+| Read | GET | SELECT |
+| Update | PUT | UPDATE |
+| Delete | DELETE | DELETE |
 
-5. Once you start developing code in the branch, commit changes periodically to your local repository.
+## Get Requests
+In general there are 2 types of **GET** requests: Index and Single.  
+Index requests tend to return a group or collection or objects and are usually accessed by a `FindAll()` function call.  
+Single response requests generally require a parameter to be appended to the URL to specify a single object for return. `find()` function call.  
 
-6. Given successful commit operation, you pull any changes from the origin (GitHub) and rectify any issues on your local repository if applicable.
+## Post Requests
+Usually **POST**s will be used for saving model changes to the database. Because the Zend Model internally handles creation and updates the same way, Updates can be processed with a call to **POST**. This allows **POST** to handle the intentions behind both **POST** and **PUT**.
 
-7. Given a successful merge of the source with your local, you then push the local branch to the origin (GitHub).
+## PUT Request
+Unknown at the moment.  
+RESTful design designates **PUT** requests are to be used for resource updates.
 
-8. These steps insure that you rectify any issues locally before propagating dysfunction to the origin.
+## Delete Request
+Usually **DELETE** requests will call a model function for `remove()` to mark the model as deleted in the database.
+
+## API Responses
+The API controller will always return JSON data responses. There are 3 common return types defined in the REST Controller Abstract:
+### Single Model Response
+Returns a JSON object with 2 keys containing an error count and a serialized model. This model is intended to be converted to an AngularJS model.
+
+Return keys
+
+* **error** - Count of Zend Controller or Model errors
+* **model** - Serialized representation of a Zend Model
+
+Example Response: `{error:0, model:{...}}`
+
+### Multiple Model List
+Returns a JSON object with 2 keys containing an error count and an array of serialized models. These models are intended to be converted to AngularJS models.
+
+Return keys
+
+* **error** - Count of Zend Controller or Model errors.
+* **models** - Array of serialized representations of a Zend Model **[NOTE THE PLURALIZED NAME ON THIS FIELD]**
+
+Example Response: `{error:0, models:[{...},...]}`
+### Message Response
+Returns a JSON object with 2 keys containing an error count and a message payload. This is generally used to deliver error or success responses to the client application.
+
+Return keys
+
+* **error** - Count of Zend Controller or Model errors.
+* **message** - Message payload **[String or Array]**
+
+Example Response: `{error:0, message:"Success"}`
+
+A common technique is to use this message response to deliver multiple model errors.  
+These errors will format the message property as an array of key value pairs.  
+The key is a tag phrase for what the error is, and the value is the message to deliver to the user.  
+`{error:2, message:["invalid_user_id":"Long message to the user...","another_failure":"Another Message to show"]}`
