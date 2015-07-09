@@ -1,8 +1,8 @@
 # Grace Clinic Online API Documentation
 
-All interaction with the GCO server is done via a [Representational State Transfer \(REST\)](http://en.wikipedia.org/wiki/Representational_state_transfer) request to a [Zend Framework RESTful Controller](http://framework.zend.com/manual/1.12/en/manual.html).
+All interaction with the GCO server is done via a [Representational State Transfer \(REST\)](http://en.wikipedia.org/wiki/Representational_state_transfer) request to a [Zend Framework RESTful Controller](http://framework.zend.com/manual/1.12/en/manual.html).  Below is a description of that implementation.
 
-## Architecture
+## Architecture Philosophy
 The GCO application decomposes into distinct modules that contain Models (software objects) and/or packages thereof.  Each Model abstracts functionality into a more concise reflection of physical reality (as nouns not verbs).  The API largely acts as a proxy to these Models.   This allows the API to behave as the external data source for any frontend **MVC (Model-Controller-View)** application or other web service requiring the same.  In that case the API acts as the Model side or an extension of that Model side.  
 
 Each GCO Model has a root URL that supports standard **CRUD** (Create, Read, Update, Delete) access to its properties per the **RESTful** principles.  For example, if the Account module contained a User Model, then the root URL follows:
@@ -18,22 +18,35 @@ Each HTTP Verb correlates with [CRUD](http://en.wikipedia.org/wiki/Create,_read,
 | Update | PUT | UPDATE |
 | Delete | DELETE | DELETE |
 
-For the DELETE and GET operations, if there is only one URL parameter the API assumes that the parameter is "id" without being named.  Execution of these methods can occur directly given this solitary parameter (if the user is allowed to do such).
+For the DELETE and GET operations, if there is only one URL parameter the API assumes that the parameter is "id" without being named.  If the "id" parameter is not present, the API implements an INDEX action and returns a list of Model objects, if applicable.  Execution of these methods can occur directly given this solitary parameter (if the user is allowed to do such).  The typical response body is a JSON array with three attributes:  "model", "error", and "message".  The "model" attribute is a JSON object representation of the Model after execution of the operation.  The "error" attribute is a count of all the controller and model errors that may have occurred during execution.  The "message" attribute can be either a string value in the case that there is only one message to deliver or an array of strings indexed with a "type" tag, thus allowing for delivery of multiple messages associated with the error state and parsing the "type" tag as required.
 
     GET     /Account/User/:id
     DELETE  /Account/User/:id
+    
+    Typical GET Response Body format
+    {
+        "model":{<<JSON Representation of requested Model>>}
+        "error":<<integer count of errors>>,
+        "message":<<message string specific to success state | array of messages>>
+    }
+    
+    Typical DELETE Response Body format
+    {
+        "error":<<integer count of errors>>,
+        "message":<<message string specific to success state | array of messages>>
+    }
 
 The POST and PUT actions typically expect the current Model properties to be passed as the "model" attribute of a JSON object.  The data contained in the "model" parameter allows for construction of the Model and then execution of the create or update operation, thereafter.  If the "model" parameter is present, the API will return the "model" parameter in the response along with "success" and "msg" parameters.  
 
-    Typical Request Body format
+    Typical POST/PUT Request Body format
     {
         "model":{<<JSON Representation of Model>>}, 
     }
     Typical Response Body format
     {
         "model":{<<JSON Representation of Model>>},
-        "success":<<true or false>>,
-        "msg":<<message string specific to success state>>
+        "error":<<integer count of errors>>,
+        "message":<<message string specific to success state | array of messages>>
      }
      
 The "id" property must for set in the JSON "model" attribute for execution of a PUT action.  The other properties can be selectively included to serve the need of the update operation.  If the POST action "model" attribute specifies "id", the action will implement an update versus a create operation, if allowed.  Other than that, all Model required properties must be set within the "model" parameter or the create operation will fail.
@@ -56,7 +69,8 @@ If the "model" parameter is present, the API will return the "model" parameter i
         "results":{JSON Representation of method results}
     }
 
-This architecture is best explained with an example.  Given an API implementation for a User Model contained within the Account module, the model class diagram may follow:
+## API Example
+This API architecture is best explained with an example.  Given an API implementation for a User Model contained within the Account module, the model class diagram may follow:
 
 <p align="center">
 <img src="https://github.com/GraceClinic/GCO-API/wiki/assets/pics/user_object.PNG" alt="User Object" title="Class Diagram">
@@ -70,56 +84,140 @@ Given the above, the implemented API would consist of three URLs.  One for the m
 
     /Account/User_logout
     /Account/User_login
+    
+The following sections explain the CRUD implementation based on this example.
 
-The first URL is the base Model URL.
+## GET Request
+The first URL is the base Model URL.  A GET request might follow:
 
-## Get Requests
-In general there are 2 types of **GET** requests: Index and Single.  
-Index requests tend to return a group or collection or objects and are usually accessed by a `FindAll()` function call.  
-Single response requests generally require a parameter to be appended to the URL to specify a single object for return. `find()` function call.  
+        GET /Account/User/3
+        
+Thereafter, the response body:
 
+        {
+            "model":{
+                "id":3,
+                "userName":"jdoe",
+                "firstName":"John",
+                "lastName":"Doe",
+                "address":"555 Nowhere Lane, Houston, TX 55555"
+                "phone":"555-555-5555"
+            },
+            "error":0,
+            "message":"Success"
+        }
+    
+If the id parameter were not included, the GET Request looks like the following:
+
+        GET /Account/User/
+
+The resulting response body is an array of models:
+
+        {
+            "models":[
+                {
+                    "id":1,
+                    "userName":"rsmith",
+                    "firstName":"Ron",
+                    "lastName":"Smith",
+                    "address":"555 Nowhere Lane, Dallas, TX 11111"
+                    "phone":"555-555-1111"
+                },
+                {
+                    "id":2,
+                    "userName":"dblack",
+                    "firstName":"David",
+                    "lastName":"Black",
+                    "address":"555 Nowhere Lane, Austin, TX 22222"
+                    "phone":"555-555-2222"
+                },
+                {
+                    "id":3,
+                    "userName":"jdoe",
+                    "firstName":"John",
+                    "lastName":"Doe",
+                    "address":"555 Nowhere Lane, Houston, TX 55555"
+                    "phone":"555-555-5555"
+                }
+            ],
+            "error":0,
+            "message":"Success"
+        }
+
+## Delete Requests
+Given the example User model API, the Delete Request follows:
+
+    DELETE /Account/User/3
+    
+If the delete action were not allowed the Response Body might look like the following:
+
+    {
+        "error":1,
+        "message":["action_denied","You cannot delete a User object!"]
+    }
+    
+The above example shows the alternative format for the response "message" attribute.  It can be an array indexed by a "type" identifier instead of a numeric index.  This allows for providing extra information with the message that the API consumer can use for display purposes or additional logic.
+    
 ## Post Requests
-Usually **POST**s will be used for saving model changes to the database. Because the Zend Model internally handles creation and updates the same way, Updates can be processed with a call to **POST**. This allows **POST** to handle the intentions behind both **POST** and **PUT**.
+A Post Request requires definition of the Request Body.  Without the Request Body, the operation is typically meaningless and therefore usually ignored:
 
-## PUT Request
-Unknown at the moment.  
-RESTful design designates **PUT** requests are to be used for resource updates.
+    POST /Account/User
+    
+    Request Body (Content Type = application/json):
+    {
+        "model":{
+            "userName":"tflower",
+            "passWord":"PassWord01",
+            "firstName":"Tina",
+            "lastName":"Flower",
+            "address":"555 Nowhere Lane, San Antonio, TX 44444"
+            "phone":"555-555-4444"
+        }
+    }
+    
+Thereafter, the Response Body follows:
 
-## Delete Request
-Usually **DELETE** requests will call a model function for `remove()` to mark the model as deleted in the database.
+    {
+        "model":{
+            "id":4,
+            "userName":"tflower",
+            "firstName":"Tina",
+            "lastName":"Flower",
+            "address":"555 Nowhere Lane, San Antonio, TX 44444"
+            "phone":"555-555-4444"
+        },
+        "error":0,
+        "message":"User Created Successfully!"
+    }
+        
+The above example shows the model returning many properties, but it could have just as well only returned the parameters that changed or were newly created ("id" in this example).  
+        
+## Put Requests
+Put Request follow similarly to POST, but require identification of the object "id":
 
-## API Responses
-The API controller will always return JSON data responses. There are 3 common return types defined in the REST Controller Abstract:
-### Single Model Response
-Returns a JSON object with 2 keys containing an error count and a serialized model. This model is intended to be converted to an AngularJS model.
+    POST /Account/User
+    
+    Request Body (Content Type = application/json):
+    {
+        "model":{
+            "id":4,
+            "userName":"tflower",
+            "passWord":"newPassWord02"
+        }
+    }
 
-Return keys
+Thereafter, the Response Body follows:
 
-* **error** - Count of Zend Controller or Model errors
-* **model** - Serialized representation of a Zend Model
-
-Example Response: `{error:0, model:{...}}`
-
-### Multiple Model List
-Returns a JSON object with 2 keys containing an error count and an array of serialized models. These models are intended to be converted to AngularJS models.
-
-Return keys
-
-* **error** - Count of Zend Controller or Model errors.
-* **models** - Array of serialized representations of a Zend Model **[NOTE THE PLURALIZED NAME ON THIS FIELD]**
-
-Example Response: `{error:0, models:[{...},...]}`
-### Message Response
-Returns a JSON object with 2 keys containing an error count and a message payload. This is generally used to deliver error or success responses to the client application.
-
-Return keys
-
-* **error** - Count of Zend Controller or Model errors.
-* **message** - Message payload **[String or Array]**
-
-Example Response: `{error:0, message:"Success"}`
-
-A common technique is to use this message response to deliver multiple model errors.  
-These errors will format the message property as an array of key value pairs.  
-The key is a tag phrase for what the error is, and the value is the message to deliver to the user.  
-`{error:2, message:["invalid_user_id":"Long message to the user...","another_failure":"Another Message to show"]}`
+    {
+        "model":{
+            "id":4,
+            "userName":"tflower",
+            "firstName":"Tina",
+            "lastName":"Flower",
+            "address":"555 Nowhere Lane, San Antonio, TX 44444"
+            "phone":"555-555-4444"
+        },
+        "error":0,
+        "message":"User password updated!"
+    }
+    

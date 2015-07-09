@@ -1,9 +1,10 @@
-[[API Reference (Home)|Home]]
+[[Home|Home]]
 
-Account Module
-* Item Package
-  * [[Email|Account-Item-Email]]
-* More coming soon
+GCO Architecture
+* Account Module
+  * Item Package
+    * [[Email|Account-Item-Email]]
+  * More coming soon
 
-Member Module
-* coming soon
+* Member Module
+  * coming soon
