@@ -1,23 +1,15 @@
-### Grace Clinic Online API Documentation
+# Grace Clinic Online API Documentation
 
-All interaction with the GCO server is done via a [Representational State Transfer \(REST\)](http://en.wikipedia.org/wiki/Representational_state_transfer) request to a [Zend Framework Controller](http://framework.zend.com/manual/1.12/en/manual.html).
+All interaction with the GCO server is done via a [Representational State Transfer \(REST\)](http://en.wikipedia.org/wiki/Representational_state_transfer) request to a [Zend Framework RESTful Controller](http://framework.zend.com/manual/1.12/en/manual.html).
 
 ## Architecture
-The GCO API largely makes the application models (software objects) available for access as an external data source for any frontend application or other web service requiring such access.  The GCO application decomposes into distinct modules that package specific functionality.  Each model has a root URL that supports standard CRUD (Create, Read, Update, Delete) access to the model properties per the RESTful principals.  If the model supports methods, the API provides another route to realize the method.  That route simply appends the method name to the model's root URL.  This route only implements a POST operation, thus allowing method parameters to be passed as URL parameters.  All methods typically expect the current Model properties to be passed as an associative array in the URL parameter "model".  All other parameters (if present) are treated as arguments to the method.  The data contained in the "model" parameter allows for construction of the model and then execution of the method, thereafter.  If the "model" parameter is present, the API will return the "model" parameter in the response along with the "return" parameter which contains the data returned by the method, if applicable.  This allows the API to update the Model properties based on execution of the method, as applicable, and then respond to the return information.  If the "model" parameter is not present, the API creates an empty model, proceeds to execute the method, and does not include the "model" parameter in the response.  Aside from the POST operation, the other HTTP verbs are not implemented.  This architecture is best explained with an example.  Given an API implementation for a User model contained within the Account module, the model class diagram may follow:
+The GCO application decomposes into distinct modules that contain Models (software objects) and/or packages thereof.  Each Model abstracts functionality into a more concise reflection of physical reality (as nouns not verbs).  The API largely acts as a proxy to these Models.   This allows the API to behave as the external data source for any frontend **MVC (Model-Controller-View)** application or other web service requiring the same.  In that case the API acts as the Model side or an extension of that Model side.  
 
-![User Object](https://github.com/GraceClinic/GCO-API/wiki/assets/pics/user_object.PNG "Class Diagram")
+Each GCO Model has a root URL that supports standard **CRUD** (Create, Read, Update, Delete) access to its properties per the **RESTful** principles.  For example, if the Account module contained a User Model, then the root URL follows:
 
-Given the above, the implemented API consist would consist of three URLs.  One for the manipulation of the model properties and two others for implementation of each of the two methods:
+    /Account/User/
 
-## Interaction with the API
-Use HTTP Requests with different HTTP Methods
-
-* Get
-* Post
-* Put
-* Delete
-
-Each HTTP Verb correlates with [CRUD](http://en.wikipedia.org/wiki/Create,_read,_update_and_delete) principles and MySQL statements cleanly
+Each HTTP Verb correlates with [CRUD](http://en.wikipedia.org/wiki/Create,_read,_update_and_delete) principles and MySQL statements cleanly.
 
 | CRUD | REST | MYSQL |
 | :---: | :---: | :---: |
@@ -25,6 +17,61 @@ Each HTTP Verb correlates with [CRUD](http://en.wikipedia.org/wiki/Create,_read,
 | Read | GET | SELECT |
 | Update | PUT | UPDATE |
 | Delete | DELETE | DELETE |
+
+For the DELETE and GET operations, if there is only one URL parameter the API assumes that the parameter is "id" without being named.  Execution of these methods can occur directly given this solitary parameter (if the user is allowed to do such).
+
+    GET     /Account/User/:id
+    DELETE  /Account/User/:id
+
+The POST and PUT actions typically expect the current Model properties to be passed as the "model" attribute of a JSON object.  The data contained in the "model" parameter allows for construction of the Model and then execution of the create or update operation, thereafter.  If the "model" parameter is present, the API will return the "model" parameter in the response along with "success" and "msg" parameters.  
+
+    Typical Request Body format
+    {
+        "model":{<<JSON Representation of Model>>}, 
+    }
+    Typical Response Body format
+    {
+        "model":{<<JSON Representation of Model>>},
+        "success":<<true or false>>,
+        "msg":<<message string specific to success state>>
+     }
+     
+The "id" property must for set in the JSON "model" attribute for execution of a PUT action.  The other properties can be selectively included to serve the need of the update operation.  If the POST action "model" attribute specifies "id", the action will implement an update versus a create operation, if allowed.  Other than that, all Model required properties must be set within the "model" parameter or the create operation will fail.
+ 
+If the Module contains packages that further divide Models into discrete buckets of functionality, then the Model must be addressed according to the namespace dictated by the package using an *underscore* to delimit package name.  For example, if the Member module contains packages Plans, Programs, and Monitors and the Chapter Model falls under the Programs package, the root URL for the Chapter Model follows:
+
+    /Member/Programs_Chapter/
+
+If the Model supports methods, the API provides a package named after the Model to realize those methods.  The URL to that method follows the naming convention of packages explained previously.  These Model method resources only implement the *HTTP POST* operation, thus allowing method parameters to be passed as URL parameters.  All methods typically expect the current Model properties to be passed as the "model" attribute of a JSON object.  The data contained in the "model" parameter allows for construction of the Model and then execution of the method, thereafter.  Additionally, a second attribute called "params" holds a JSON object that represents the arguments to the method.  The typical POST request body for a Model method resource follows:  
+
+    {
+        "model":{JSON Representation of Model}, 
+        "params":{JSON Representation of Parameters}
+    }
+    
+If the "model" parameter is present, the API will return the "model" parameter in the response along with the "results" parameter which contains the data returned by the method, if applicable.  This allows the API to update the Model properties based on execution of the method, as applicable, and then service the method's return information.  If the "model" parameter is not present, the API creates an empty model, proceeds to execute the method, and does not include the "model" parameter in the response.  Aside from the POST operation, the other HTTP verbs are not implemented.  The typical response body for a Model method resource follows:
+
+    {
+        "model":{JSON Representation of Model}, 
+        "results":{JSON Representation of method results}
+    }
+
+This architecture is best explained with an example.  Given an API implementation for a User Model contained within the Account module, the model class diagram may follow:
+
+<p align="center">
+<img src="https://github.com/GraceClinic/GCO-API/wiki/assets/pics/user_object.PNG" alt="User Object" title="Class Diagram">
+</p>
+
+Given the above, the implemented API would consist of three URLs.  One for the manipulation of the Model properties through the **CRUD** interaction:
+
+    /Account/User/:id
+    
+...and two others for implementation of each of the two methods:
+
+    /Account/User_logout
+    /Account/User_login
+
+The first URL is the base Model URL.
 
 ## Get Requests
 In general there are 2 types of **GET** requests: Index and Single.  
