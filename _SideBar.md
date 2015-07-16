@@ -1,6 +1,6 @@
 [[Home|Home]]
 
-GCO Architecture
+GCO API
 * Account Module
   * Item Package
     * [[Email|Account-Item-Email]]
