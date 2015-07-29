@@ -1,4 +1,4 @@
-# GCO API
+# GCO API Architecture
 As explained in the [[Architecture Philosophy|Home]], the GCO API Architecture is a collection of Models.  GCO separates these Model resources into the following *Module* packages:  Admin, Member, Account, Guest, and Utility.
 
 <p align="center">
@@ -43,20 +43,20 @@ The associated HTTP response headers will include some useful tags:
   * `X-Rate-Limit-Reset` - The number of seconds left in the current period
 
 ## Authentication
-The GCO site utilizes token based authentication.  Upon successful authentication with the site (see [[User_Login|Account-User-Login]]), the response includes a "token".  This token must be included within the "Authentication" header of every request that services only authenticated users.
+The GCO site utilizes token based authentication.  Upon successful authentication with the site (see [[User_Login|Modules-Account-User-Login]]), the response includes a "token".  This token must be included within the "Authentication" header of every request that services only authenticated users.
 
 ## Account Module
 The Account module contains Models and packages that deal with the user profile.  It supports the following API resources
 
-1. [[User|Account-User]]
+1. [[User|Modules-Account-User]]
   * Provides access to properties and methods provided by the User Model.
   * **Method Resources**
     1. User_Login
       * Allows user to authenticate with application
     1. User_Logout
       * Allows user to direct destruction of active session
-1. [[Phone|Account-Phone]]
-1. [[Address|Account-Address]]
-1. [[Email|Account-Email]]
-1. [[Other Name|Account-OtherName]]
-1. [[PID|Account-PID]]
+1. [[Phone|Modules-Account-Phone]]
+1. [[Address|Modules-Account-Address]]
+1. [[Email|Modules-Account-Email]]
+1. [[Other Name|Modules-Account-OtherName]]
+1. [[PID|Modules-Account-PID]]
