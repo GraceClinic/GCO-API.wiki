@@ -37,7 +37,10 @@ Typical DELETE Response Body format:
         "message":<<message string specific to success state | array of messages>>
     }
 
-The POST and PUT actions typically expect the current Model properties to be passed as the "model" attribute of a JSON object.  The data contained in the "model" parameter allows for construction of the Model and then execution of the create or update operation, thereafter.  If the "model" parameter is present, the API will return the "model" parameter in the response along with "success" and "msg" parameters.  
+The POST and PUT actions typically expect the current Model properties to be passed as the "model" attribute of a JSON object.  The data contained in the "model" parameter allows for construction of the Model and then execution of the create or update operation, thereafter.  If the save operation will changes properties of the Model not dictated by the request, the API will return the "model" parameter in the response along with "error" and "message" parameters. 
+ 
+    PUT /Account/User/:id
+    POST /Account/User/:id
 
 Typical POST/PUT *Request Body* format
 
@@ -53,7 +56,7 @@ Typical *Response Body* format following POST/PUT request
         "message":<<message string specific to success state | array of messages>>
      }
      
-The "id" property must for set in the JSON "model" attribute for execution of a PUT action.  The other properties can be selectively included to serve the need of the update operation.  If the POST action "model" attribute specifies "id", the action will implement an update versus a create operation, if allowed.  Other than that, all Model required properties must be set within the "model" parameter or the create operation will fail.
+The "id" property must for set in the JSON "model" attribute or URL parameter for execution of a PUT action.  The other properties can be selectively included to serve the need of the update operation.  If the POST action "model" attribute specifies "id", the action will implement an update versus a create operation, if allowed.  Other than that, all Model required properties must be set within the "model" parameter or the create operation will fail.
  
 If the Module contains packages that further divide Models into discrete buckets of functionality, then the Model must be addressed according to the namespace dictated by the package using an *underscore* to delimit package name.  For example, if the Member module contains packages Plans, Programs, and Monitors and the Chapter Model falls under the Programs package, the root URL for the Chapter Model follows:
 
@@ -162,7 +165,7 @@ If the delete action were not allowed the Response Body might look like the foll
 
     {
         "error":1,
-        "message":["action_denied","You cannot delete a User object!"]
+        "message":["action_denied":"You cannot delete a User object!"]
     }
     
 The above example shows the alternative format for the response "message" attribute.  It can be an array indexed by a "type" identifier instead of a numeric index.  This allows for providing extra information with the message that the API consumer can use for display purposes or additional logic.
