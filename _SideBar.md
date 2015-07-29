@@ -4,7 +4,7 @@
 * Account Module
   * [[User|Modules-Account-User]]
     * [[User_Login|Modules-Account-User-Login]]
-    * [[User_Login|Modules-Account-User-Logout]]
+    * [[User_Logout|Modules-Account-User-Logout]]
   * [[Email|Modules-Account-Email]]
   * [[Phone|Modules-Account-Phone]]
   * [[Address|Modules-Account-Address]]
