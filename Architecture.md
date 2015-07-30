@@ -10,6 +10,7 @@ The API only support HTTPS request.  To insure privacy, HTTP is not supported.
 
 ## Modules
 As explained in the [[Architecture Philosophy|Home]], the GCO API Architecture is a collection of Models.  GCO separates these Model resources into the following *Module* packages:  
+
 1. Admin
 1. Member
 1. [[Account|#account-module]]
