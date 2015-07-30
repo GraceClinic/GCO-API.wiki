@@ -1,7 +1,7 @@
 [[Home|Home]]
 
 [[GCO API Architecture|Architecture]]
-* Account Module
+* [[Account Module|Architecture#account-module]]
   * [[User|Modules-Account-User]]
     * [[User_Login|Modules-Account-User-Login]]
     * [[User_Logout|Modules-Account-User-Logout]]

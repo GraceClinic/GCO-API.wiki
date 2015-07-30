@@ -1,16 +1,54 @@
 # GCO API Architecture
-As explained in the [[Architecture Philosophy|Home]], the GCO API Architecture is a collection of Models.  GCO separates these Model resources into the following *Module* packages:  Admin, Member, Account, Guest, and Utility.
-
-<p align="center">
-<img src="https://github.com/GraceClinic/GCO-API/wiki/assets/pics/GCO_API_toplevel.PNG" alt="GCO Top Level" title="GCO API web root">
-</p>
-
 ## Base URL
 All URLs referenced in this API documentation have the following base address:
 
     https://www.gracecliniconline.com/
     
 The API only support HTTPS request.  To insure privacy, HTTP is not supported.
+
+***
+
+## Modules
+As explained in the [[Architecture Philosophy|Home]], the GCO API Architecture is a collection of Models.  GCO separates these Model resources into the following *Module* packages:  
+1. Admin
+1. Member
+1. [[Account|#account-module]]
+1. Guest
+1. Utility
+
+<p align="center">
+<img src="https://github.com/GraceClinic/GCO-API/wiki/assets/pics/GCO_API_toplevel.PNG" alt="GCO Top Level" title="GCO API web root">
+</p>
+
+### Account Module
+The Account module contains Models and packages that deal with the user profile.  It supports the following API resources
+
+<p align="center">
+<img src="https://github.com/GraceClinic/GCO-API/wiki/assets/pics/account_module.PNG" alt="Account Module" title="Account Module">
+</p>
+
+1. [[User|Modules-Account-User]]
+  * Provides access to properties and methods provided by the User Model.
+  * *Method Resources*
+    1. [[User_Login|Modules-Account-User-Login]]
+      * Allows user to authenticate with application
+    1. [[User_Logout|Modules-Account-User-Logout]]
+      * Allows user to direct destruction of active session
+1. [[Phone|Modules-Account-Phone]]
+1. [[Address|Modules-Account-Address]]
+1. [[Email|Modules-Account-Email]]
+1. [[Other Name|Modules-Account-OtherName]]
+1. [[PID|Modules-Account-PID]]
+
+### Member Module
+The Member module provides most of the Grace Clinic Online functionality.
+
+***
+
+## Authentication
+The GCO site utilizes token based authentication.  Upon successful authentication with the site (see [[User_Login|Modules-Account-User-Login]]), the response includes a "token".  This token must be included within the "Authentication" header of every request that services only authenticated users.
+
+***
 
 ## Rate Limit
 The GCO API does enforce a rate limit.  That means each API consumer can only make a certain number of requests within a given time period.  GCO enforces two rate limits for "surge" requests and an "average" limit over a much longer span of time.  The "surge" limit is 100 requests over a 10 second period.  The "average" limit is 2000 requests per hour.  When the API consumer hits the limit, the site response with response status of [429 Too Many Requests](http://tools.ietf.org/html/rfc6585#section-4).  The JSON response body follows with a specific message:
@@ -41,22 +79,3 @@ The associated HTTP response headers will include some useful tags:
   * `X-Rate-Limit-Limit` - The number of allowed requests in the current period
   * `X-Rate-Limit-Remaining` - The number of remaining requests in the current period
   * `X-Rate-Limit-Reset` - The number of seconds left in the current period
-
-## Authentication
-The GCO site utilizes token based authentication.  Upon successful authentication with the site (see [[User_Login|Modules-Account-User-Login]]), the response includes a "token".  This token must be included within the "Authentication" header of every request that services only authenticated users.
-
-## Account Module
-The Account module contains Models and packages that deal with the user profile.  It supports the following API resources
-
-1. [[User|Modules-Account-User]]
-  * Provides access to properties and methods provided by the User Model.
-  * **Method Resources**
-    1. User_Login
-      * Allows user to authenticate with application
-    1. User_Logout
-      * Allows user to direct destruction of active session
-1. [[Phone|Modules-Account-Phone]]
-1. [[Address|Modules-Account-Address]]
-1. [[Email|Modules-Account-Email]]
-1. [[Other Name|Modules-Account-OtherName]]
-1. [[PID|Modules-Account-PID]]
