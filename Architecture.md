@@ -13,7 +13,7 @@ As explained in the [[Architecture Philosophy|Home]], the GCO API Architecture i
 
 1. Admin
 1. Member
-1. [[Account|#account-module]]
+1. [[Account|Architecture#account-module]]
 1. Guest
 1. Utility
 
