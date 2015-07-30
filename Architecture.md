@@ -11,15 +11,15 @@ The API only support HTTPS request.  To insure privacy, HTTP is not supported.
 ## Modules
 As explained in the [[Architecture Philosophy|Home]], the GCO API Architecture is a collection of Models.  GCO separates these Model resources into the following *Module* packages:  
 
-1. Admin
-1. Member
-1. [[Account|Architecture#account-module]]
-1. Guest
-1. Utility
-
 <p align="center">
 <img src="https://github.com/GraceClinic/GCO-API/wiki/assets/pics/GCO_API_toplevel.PNG" alt="GCO Top Level" title="GCO API web root">
 </p>
+
+1. [[Account|Architecture#account-module]]
+1. Admin
+1. Member
+1. Guest
+1. Utility
 
 ### Account Module
 The Account module contains Models and packages that deal with the user profile.  It supports the following API resources
@@ -28,9 +28,9 @@ The Account module contains Models and packages that deal with the user profile.
 <img src="https://github.com/GraceClinic/GCO-API/wiki/assets/pics/account_module.PNG" alt="Account Module" title="Account Module">
 </p>
 
-1. [[User|Modules-Account-User]] - Account User object
-  * [[User_Login|Modules-Account-User-Login]] - process user login attempt
-  * [[User_Logout|Modules-Account-User-Logout]] - process user logout
+1. [[User|Modules-Account-User]] - Account User API
+  * [[User_Login|Modules-Account-User-Login]] - process user login action
+  * [[User_Logout|Modules-Account-User-Logout]] - process user logout action
 1. [[Phone|Modules-Account-Phone]]
 1. [[Address|Modules-Account-Address]]
 1. [[Email|Modules-Account-Email]]
