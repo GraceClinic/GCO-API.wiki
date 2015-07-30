@@ -3,16 +3,17 @@ This resource endpoint provides information concerning the authenticated user.  
 
 >1. [[INDEX|Modules-Account-User#index]]
 >  * **Get Current Authenticated User Information**
->1. PUT
->  * Forbidden, handled by INDEX
 >1. [[POST|Modules-Account-User#post]]
 >  * **Save User Information**
 >1. [[DELETE|Modules-Account-User#delete]]
 >  * **Deactivate User Account**
+>1. GET
+>  * Forbidden, handled by INDEX action
+>1. PUT
+>  * Forbidden, update operation handled by POST action
 
 ## INDEX
-**Get Current Authenticated User Information**
-The `INDEX` action typically returns an array of Models associated with the resource represented as JSON strings (see [[GET and DELETE Conventions|Home#get-and-delete-conventions]].  In this case, the `INDEX` action only returns information for the current authenticated user.  In behaves as a `GET` action would behave.  
+The `INDEX` action typically returns an array of Models associated with the resource represented as JSON strings (see [[GET and DELETE Conventions|Home#get-and-delete-conventions]]).  In this case, the `INDEX` action only returns information for the current authenticated user.  In behaves as a `GET` action would behave.  
 
 |  | Get Current Authenticated User Information |
 | :---: | :--- |
@@ -92,17 +93,11 @@ Response:
     
 ***
 
-### GET
-Since the `INDEX` action returns the [[Single Model Response|Common-Conventions#single-model-response]], the `GET` action is redundant and hence forbidden. 
-
-***
-
 ### POST
-**Save User Information**
 Implemented per [[POST Conventions|Home#post-and-put-conventions]]
 
-|  |  |
-| :---: | :--- |
+|                      | Save User Information |
+| :---:                | :--- |
 | **URL**              | /account/User/:id 
 | **Method**           | POST |
 | **URL Parameters**   | **Optional:**  `id=[integer]` - the primary key for the Account_User model 
@@ -140,11 +135,10 @@ Response:
 ***
 
 ### DELETE
-**Deactivate User Account**
 Deactivates user account and all associated records.  This does not result any deletion of any records from the database.  It merely flags the user account as inactive.  The id is not required, the action always applies to the authenticated user.
 
-|  |  |
-| :---: | :--- |
+|                      | Deactivate User Account |
+| :---:                | :--- |
 | **URL**              | /account/User/:id 
 | **Method**           | POST |
 | **URL Parameters**   | **Optional:**  `id=[integer]` - the primary key for the Account_User model 
@@ -181,6 +175,3 @@ Response:
     }
     
 ***
-
-### PUT
-The action is forbidden.  The POST action handles update and create request based on the presence or lack of presence, respectively.
