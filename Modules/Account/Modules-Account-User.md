@@ -4,7 +4,8 @@ This resource endpoint provides information concerning the authenticated user.  
 ## INDEX (Get All Users)
 The `INDEX` action typically returns an array of Models associated with the resource represented as JSON strings.  In this case, it returns an array but the array only includes the Account_User JSON string for the authenticated user.  This fact makes the information contained in the INDEX action redundant to the GET action; however, it is still supported.  The success, the action returns an array of Account.  
 
-| :---: | :---: |
+|  |  |
+| :---: | :--- |
 | **URL**              | /account/User/ |
 | **Method**           | GET |
 | **Request Headers**  | **Authorization:** \<valid token string\> |
