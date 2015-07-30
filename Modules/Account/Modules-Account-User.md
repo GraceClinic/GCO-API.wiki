@@ -86,11 +86,6 @@ Response:
 
 ### GET (Get Single User)
 The `INDEX` action typically returns a list of Models associated with the resource.  In this case, it returns a list of Account_User models, but the only included model object is that for the authenticated user.  This fact makes the information contained in the INDEX action redundant to the GET action; however, it is supported for commonality.
->- **Url:**
-  /account/User/:id
->- **Method:** GET
->- **Response Body:** Array of User Models
-        {"models":\<array of JSON objects representing User Models\>,"error":\<error count\>,"message":\<}
 
 |  |  |
 | :---: | :--- |
