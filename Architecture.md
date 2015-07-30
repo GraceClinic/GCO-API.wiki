@@ -28,13 +28,9 @@ The Account module contains Models and packages that deal with the user profile.
 <img src="https://github.com/GraceClinic/GCO-API/wiki/assets/pics/account_module.PNG" alt="Account Module" title="Account Module">
 </p>
 
-1. [[User|Modules-Account-User]]
-  * Provides access to properties and methods provided by the User Model.
-  * *Method Resources*
-    1. [[User_Login|Modules-Account-User-Login]]
-      * Allows user to authenticate with application
-    1. [[User_Logout|Modules-Account-User-Logout]]
-      * Allows user to direct destruction of active session
+1. [[User|Modules-Account-User]] - Account User object
+    1. [[User_Login|Modules-Account-User-Login]] - process user login attempt
+    1. [[User_Logout|Modules-Account-User-Logout]] - process user logout
 1. [[Phone|Modules-Account-Phone]]
 1. [[Address|Modules-Account-Address]]
 1. [[Email|Modules-Account-Email]]
