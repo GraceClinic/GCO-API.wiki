@@ -14,12 +14,13 @@ As with all API implementation of a resource method, this API only implements th
 | **Error Response**   | **Code:** 401<br> **Content:** `{"message": "401 Not Authorized","error": 1}` 
 
 **POST Request Body Parameters**
+
 >  * **userName** `string`:  Account UserName (see [[Account User API|Modules-Account-User]])
 >  * **password** `string`:  Password securing account
 
 **POST Success Response Parameters**
  
 >  * **token** `string`:  Hashed string representing unique login.
->  * **model** `string`:  JSON representation of the [[Account User properties|Modules-Account-User-Model#properties]].
+>  * **model** `string`:  JSON representation of the [[Account User properties|Modules-Account-User-Model#account-user-properties]].
 >  * **error** `integer`:  Error count
 >  * **message** `string|string[]`:  Any relevant messages.  If array returned, the format follows:  `{<<type>>:string}`.  The named index identifies the message type to serve frontend display purposes (e.g. `{"DANGER":"One more failed login attempt will result in account lockout for 15 minutes"}`).
