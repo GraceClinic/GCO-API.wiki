@@ -17,6 +17,7 @@ Each HTTP Verb correlates with [CRUD](http://en.wikipedia.org/wiki/Create,_read,
 | Update | PUT | UPDATE |
 | Delete | DELETE | DELETE |
 
+### GET and DELETE Conventions
 For the DELETE and GET operations, if there is only one URL parameter the API assumes that the parameter is "id" without being named.  If the "id" parameter is not present, the API implements an INDEX action and returns a list of Model objects, if applicable.  Execution of these methods can occur directly given this solitary parameter (if the user is allowed to do such).  The typical response body is a JSON array with three attributes:  "model", "error", and "message".  The "model" attribute is a JSON object representation of the Model after execution of the operation.  The "error" attribute is a count of all the controller and model errors that may have occurred during execution.  The "message" attribute can be either a string value in the case that there is only one message to deliver or an array of strings indexed with a "type" tag, thus allowing for delivery of multiple messages associated with the error state and parsing the "type" tag as required.
 
     GET     /Account/User/:id
@@ -27,17 +28,20 @@ Typical GET Response Body format:
     {
         "model":{<<JSON Representation of requested Model>>}
         "error":<<integer count of errors>>,
-        "message":<<message string specific to success state | array of messages>>
+        "message":<<(optional) message string specific to success state | array of messages>>
     }
+    
+The "model" attribute is a JSON string representation of the model resource.  Each parameter in the "model" reflects a property of that model resource.
     
 Typical DELETE Response Body format:
 
     {
         "error":<<integer count of errors>>,
-        "message":<<message string specific to success state | array of messages>>
+        "message":<<(optional) message string specific to success state | array of messages>>
     }
 
-The POST and PUT actions typically expect the current Model properties to be passed as the "model" attribute of a JSON object.  The data contained in the "model" parameter allows for construction of the Model and then execution of the create or update operation, thereafter.  If the save operation will changes properties of the Model not dictated by the request, the API will return the "model" parameter in the response along with "error" and "message" parameters. 
+### POST and PUT Conventions
+The POST and PUT actions typically expect the current Model properties to be passed as the "model" attribute of a JSON object.  The data contained in the "model" parameter allows for construction of the Model and then execution of the create or update operation, thereafter.  The POST action actually implements a create or update operation based on the presence of the "id" in the URL parameter or the "model" data object.  As such, most API resources typically forbid the PUT action and only implement the POST action.  If the save operation changes properties of the Model not dictated by the request, the API will return the "model" parameter in the response along with "error" and "message" parameters. 
  
     PUT /Account/User/:id
     POST /Account/User/:id
@@ -51,17 +55,19 @@ Typical POST/PUT *Request Body* format
 Typical *Response Body* format following POST/PUT request
 
     {
-        "model":{<<JSON Representation of Model>>},
+        "model":{<<(optional) JSON Representation of Model>>},
         "error":<<integer count of errors>>,
-        "message":<<message string specific to success state | array of messages>>
+        "message":<<(optional) message string specific to success state | array of messages>>
      }
      
-The "id" property must for set in the JSON "model" attribute or URL parameter for execution of a PUT action.  The other properties can be selectively included to serve the need of the update operation.  If the POST action "model" attribute specifies "id", the action will implement an update versus a create operation, if allowed.  Other than that, all Model required properties must be set within the "model" parameter or the create operation will fail.
- 
+The "id" property must for set so the POST action to implement an update operation.  The other properties can be selectively included to serve the need of the update operation.  If POST action does not identify "id", the action will implement a create operation, if allowed.  Other than that, all Model required properties must be set within the "model" parameter or the create operation will fail.
+
+### Module Package Conventions
 If the Module contains packages that further divide Models into discrete buckets of functionality, then the Model must be addressed according to the namespace dictated by the package using an *underscore* to delimit package name.  For example, if the Member module contains packages Plans, Programs, and Monitors and the Chapter Model falls under the Programs package, the root URL for the Chapter Model follows:
 
     /Member/Programs_Chapter/
 
+### Model Methods Conventions
 If the Model supports methods, the API provides a package named after the Model to realize those methods.  The URL to that method follows the naming convention of packages explained previously.  These Model method resources only implement the *HTTP POST* operation, thus allowing method parameters to be passed as in the *Request Body*.  All methods typically expect the current Model properties to be passed as the "model" attribute of a JSON object within the *Request Body*.  The data contained in the "model" parameter allows for construction of the Model and then execution of the method, thereafter.  Additionally, any other parameters are assumed to be named parameters within the method itself.  They are parsed and passed to the method as such.  The typical POST request body for a Model method resource follows:  
 
     {
