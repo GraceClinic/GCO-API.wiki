@@ -29,8 +29,8 @@ The Account module contains Models and packages that deal with the user profile.
 </p>
 
 1. [[User|Modules-Account-User]] - Account User object
-    1. [[User_Login|Modules-Account-User-Login]] - process user login attempt
-    1. [[User_Logout|Modules-Account-User-Logout]] - process user logout
+  * [[User_Login|Modules-Account-User-Login]] - process user login attempt
+  * [[User_Logout|Modules-Account-User-Logout]] - process user logout
 1. [[Phone|Modules-Account-Phone]]
 1. [[Address|Modules-Account-Address]]
 1. [[Email|Modules-Account-Email]]
