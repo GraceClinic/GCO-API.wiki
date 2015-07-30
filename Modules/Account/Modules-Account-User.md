@@ -1,5 +1,5 @@
 # Account User API
-This resource endpoint provides information concerning the authenticated user.  The endpoint is a proxy for manipulation of the [[Account User Model|Modules-Account-User-Model]] maintained by the backend.  As such, it is for authenticated users only.  The proper "token" must be included as the value of the header parameter *Authentication* (see [[User_Login API|Modules-Account-User-Login]]).  The API implements following HTTP actions:
+This resource endpoint provides information concerning the authenticated user.  The endpoint is a proxy for manipulation of the [[Account User Model|Modules-Account-User#properties]] maintained by the backend.  As such, it is for authenticated users only.  The proper "token" must be included as the value of the header parameter *Authentication* (see [[User_Login API|Modules-Account-User-Login]]).  The API implements following HTTP actions:
 
 >1. [[INDEX|Modules-Account-User#index]]
 >  * **Get Current Authenticated User Information**
@@ -20,7 +20,7 @@ The `INDEX` action typically returns an array of Models associated with the reso
 | **URL**              | `/account/User/` |
 | **Method**           | GET |
 | **Request Headers**  | **Authorization:** \<valid token string\> |
-| **Success Response** | **Code:**  200<br>**Content:** [[Single Model Response|Common-Conventions#single-model-response]] containing Account User model properties | 
+| **Success Response** | **Code:**  200<br>**Content:** [[Single Model Response|Common-Conventions#single-model-response]] containing [[Account User properties|Modules-Account-User#properties]] | 
 | **Error Response**   | **Code:** 401<br>**Content:**`{"message": "401 Not Authorized","error": 1}`  |
  
 ### INDEX Example 1
@@ -103,7 +103,7 @@ Implemented per [[POST Conventions|Home#post-and-put-conventions]]
 | **URL Parameters**   | **Optional:**  `id=[integer]` - the primary key for the Account_User model 
 | **Request Headers**  | **Authorization:** \<valid token string\> 
 | **Request Body**     | `{"model":<JSON string representing Account_User model>}`
-| **Success Response** | **Code:**  200<br>**Content:** [[Single Model Response|Common-Conventions#single-model-response]] containing Account User model  
+| **Success Response** | **Code:**  200<br>**Content:** [[Single Model Response|Common-Conventions#single-model-response]] containing [[Account User properties|Modules-Account-User#properties]]  
 | **Error Response**   | **Code:** 401<br>**Content:**`{"message": "401 Not Authorized","error": 1}` 
 
 ### POST Example
@@ -175,3 +175,44 @@ Response:
     }
     
 ***
+
+# Account User Properties
+
+>* **id** `integer`
+>  * Primary key for user id as stored in data source
+>* **Role** `string`
+>  * Identifies user role as one of the class constants:  "ADMIN", "MEMBER", "COACH", and "GUEST"
+>* **Name** `string`
+>  * Full name for user, combination of GivenName and FamilyName
+>* **UserName** `string`
+>  * Username used for authentication
+>* **NewPwd** `string`
+>  * New password for securing account
+>* **GivenName** `string`
+>  * User's given name
+>* **FamilyName** `string`
+>  * User's family name
+>* **LogonEmail** `string`
+>  * Email address used for login and servicing forgot requests
+>* **DOB** `datetime`
+>  * Data of birth
+>* **Gender** `string`
+>  * Identifies gender as class constants:  "Male" and "Female"
+>* **LastReviewed** `datetime`
+>  * Data user last reviewed account information
+>* **TimeZone** `integer`
+>  * Id for user's chosen time zone
+>* **TzChoices** `object[]`
+>  * Array of time zone objects.  Each time zone object formatted as follows:  {"idTZ":`integer`,"Name":`string`,"Display":`string`}.  The "Name" parameter is the name of the time zone.  The "Display" parameter is what presents to the user for selection.
+>* **ReviewDue** `integer`
+>  * Next date account review is due
+>* **PercentComplete** `integer`
+>  * User completion of account profile expressed as a percentage 0-100.
+>* **PCP** `string`
+>  * User's primary care provider
+>* **ForgotAttempts** `integer`
+>  * Number of attempts to execute forgot process prior to success
+>* **LastLogon** `datetime`
+>  * Datetime of last user login
+>* **LastPwdChange** `datetime`
+>  * Datetime of last user password change event

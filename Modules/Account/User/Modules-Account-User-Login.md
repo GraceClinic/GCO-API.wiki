@@ -1,32 +1,33 @@
-# Account_User_Login API
-This resource endpoint provides information concerning the authenticated user.  As such, it is for authenticated users only.  The proper "token" must be included as the value of the header parameter "Authentication" (see [[User_Login|Account-User-Login]]).
+# Account User_Login API
+This API endpoint executes the Login method of the [[Account User object|Modules-Account-User]].  It provides a means for the user to authenticate with the Grace Clinic Online application.  Upon successful execution of this method, the API consumer will receive a "token" parameter contained within the response.  This value must be stored and provided as the value of the "Authorization" header parameter of any request that requires authentication credentials.
 
-## INDEX
-NOT ALLOWED
-    
-***
-
-## GET
-NOT ALLOWED 
-
-***
+As with all API implementation of a resource method, this API only implements the POST action.
 
 ## POST
-Execute login per Request Body JSON object
->- **Url:**
-/account/User_Login
->- **Request Body:**  
-  {
-    <br>"model":\<JSON Representation of Account_User model\><br>
-  }
->- **Method:** POST
->- **Response Body:** [[Single Model Response|API#single-model-response]] of the updated Email_Model or [[Error Message Response|API#message-mesponse]]
+
+|                      | Process User Login Action |
+| :---:                | :--- |
+| **URL**              | /account/User_Login/:id 
+| **Method**           | POST |
+| **URL Parameters**   | **Optional:**  `id=[integer]` - the primary key for the Account_User model 
+| **Request Headers**  | **Authorization:** \<\<valid token string\>\> 
+| **Request Body**     | {<br>"userName":`string`,<br> "password":`string`<br>}
+| **Success Response** | {<br>"token":`string`,<br>"model":`string`,<br>"error":`integer`,<br>"message":`string|string[]`<br>}
+| **Error Response**   | **Code:** 401<br> **Content:** `{"message": "401 Not Authorized","error": 1}` 
 
 ***
 
-## DELETE
->- **Url:** /account/Item_Email/:id
->- **Parameter:**  
-  id - Primary key for the model to delete
->- **Method:** DELETE
->- **Return:** [[Message Response|API#message-mesponse]] of 'Success' or  an [[Error Message Response|API#message-mesponse]]
+**POST Request Body Parameters**
+>  * **userName** `string`:  Account UserName (see [[Account User API|Modules-Account-User]])
+>  * **password** `string`:  Password securing account
+
+***
+
+**POST Success Response Parameters**
+ 
+>  * **token** `string`:  Hashed string representing unique login.
+>  * **model** `string`:  JSON representation of the [[Account User object properties|Modules-Account-User-Model#properties]].
+>  * **error** `integer`:  Error count
+>  * **message** `string|string[]`:  Any relevant messages.  If array returned, the format follows:  {<<type>>:`string`}.  The <<type>> index identifies the message type to serve frontend display purposes (e.g. {"DANGER":"One more failed login attempt will result in account lockout for 15 minutes"}).
+
+***
