@@ -1,5 +1,5 @@
 # Account User API
-This resource endpoint provides information concerning the authenticated user.  The endpoint is a proxy for manipulation of the [[Account User Model|Modules-Account-User#properties]] maintained by the backend.  As such, it is for authenticated users only.  The proper "token" must be included as the value of the header parameter *Authentication* (see [[User_Login API|Modules-Account-User-Login]]).  The API implements following HTTP actions:
+This resource endpoint provides information concerning the authenticated user.  The endpoint is a proxy for manipulation of the [[Account User Model|Modules-Account-User#account-user-properties]] maintained by the backend.  As such, it is for authenticated users only.  The proper "token" must be included as the value of the header parameter *Authorization* (see [[User_Login API|Modules-Account-User-Login]]).  The API implements following HTTP actions:
 
 >1. [[INDEX|Modules-Account-User#index]]
 >  * **Get Current Authenticated User Information**
@@ -20,7 +20,7 @@ The `INDEX` action typically returns an array of Models associated with the reso
 | **URL**              | `/account/User/` |
 | **Method**           | GET |
 | **Request Headers**  | **Authorization:** \<valid token string\> |
-| **Success Response** | **Code:**  200<br>**Content:** [[Single Model Response|Common-Conventions#single-model-response]] containing [[Account User properties|Modules-Account-User#properties]] | 
+| **Success Response** | [[Single Model Response|Common-Conventions#single-model-response]] containing [[Account User properties|Modules-Account-User#account-user-properties]] | 
 | **Error Response**   | **Code:** 401<br>**Content:**`{"message": "401 Not Authorized","error": 1}`  |
  
 ### INDEX Example 1
@@ -98,12 +98,12 @@ Implemented per [[POST Conventions|Home#post-and-put-conventions]]
 
 |                      | Save User Information |
 | :---:                | :--- |
-| **URL**              | /account/User/:id 
+| **URL**              | `/account/User/:id` 
 | **Method**           | POST |
 | **URL Parameters**   | **Optional:**  `id=[integer]` - the primary key for the Account_User model 
 | **Request Headers**  | **Authorization:** \<valid token string\> 
 | **Request Body**     | `{"model":<JSON string representing Account_User model>}`
-| **Success Response** | **Code:**  200<br>**Content:** [[Single Model Response|Common-Conventions#single-model-response]] containing [[Account User properties|Modules-Account-User#properties]]  
+| **Success Response** | [[Single Model Response|Common-Conventions#single-model-response]] containing [[Account User properties|Modules-Account-User#account-user-properties]]  
 | **Error Response**   | **Code:** 401<br>**Content:**`{"message": "401 Not Authorized","error": 1}` 
 
 ### POST Example
@@ -139,14 +139,12 @@ Deactivates user account and all associated records.  This does not result any d
 
 |                      | Deactivate User Account |
 | :---:                | :--- |
-| **URL**              | /account/User/:id 
+| **URL**              | `/account/User/:id` 
 | **Method**           | POST |
 | **URL Parameters**   | **Optional:**  `id=[integer]` - the primary key for the Account_User model 
 | **Request Headers**  | **Authorization:** \<valid token string\> 
-| **Request Body**     | `{"model":<JSON string representing Account_User model>}`
-| **Success Response** | **Code:**  200<br>**Content:** [[Single Model Response|Common-Conventions#single-model-response]] containing Account User model 
+| **Success Response** | {<br>"error":`integer`,<br> "message":`string|string[]`<br>}
 | **Error Response**   | **Code:** 401<br>**Content:**`{"message": "401 Not Authorized","error": 1}` 
-
 
 ### Example
 **DELETE Action from authenticated API consumer**
@@ -154,18 +152,6 @@ Deactivates user account and all associated records.  This does not result any d
 Request:
 
     DELETE https://www.gracecliniconline.com/account/User/3
-    Request Body: {
-        "model":{
-            "id": 3,
-            "GivenName": "Jason",
-            "FamilyName": "Test",
-            "UserName": "jtest",
-            "LogonEmail": "newjtest@ghs.com",
-            "DOB": "1970-11-27",
-            "Gender": "Male",
-            "TimeZone": 2,
-        }
-    }
         
 Response:
 
