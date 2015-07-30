@@ -2,20 +2,16 @@
 This resource endpoint provides information concerning the authenticated user.  The endpoint is a proxy for manipulation of the Account_User model maintained by the backend.  As such, it is for authenticated users only.  The proper "token" must be included as the value of the header parameter "Authentication".
 
 ## INDEX (Get All Users)
-The `INDEX` action typically returns an array of Models associated with the resource represented as JSON strings.  In this case, it returns an array but the array only includes the Account_User JSON string for the authenticated user.  This fact makes the information contained in the INDEX action redundant to the GET action; however, it is still supported.  The success, the action returns an array of Account
->- **Url:**
-  /account/User/
->- **Method:** GET
->- **Response Body:** Array of User Models
-        {"models":\<array of JSON objects representing User Models\>,"error":\<error count\>,"message":\<}
+The `INDEX` action typically returns an array of Models associated with the resource represented as JSON strings.  In this case, it returns an array but the array only includes the Account_User JSON string for the authenticated user.  This fact makes the information contained in the INDEX action redundant to the GET action; however, it is still supported.  The success, the action returns an array of Account.  
 
-| :------------------: | :--------------- 
-| **URL**              | /account/User/ 
-| **Method**           | GET 
-| **Request Headers**  | **Authorization:** \<valid token string\>
+| Title | Description |
+| :---: | :---: |
+| **URL**              | /account/User/ |
+| **Method**           | GET |
+| **Request Headers**  | **Authorization:** \<valid token string\> |
 | **Success Response** | **Code:**  200
-                        <br>**Content:** [[Multiple Model Response|Common-Conventions#Multiple-Model-Response]] containing Account_User models 
-| **Error Response**   | **Code:** 401<br>**Content:**`{"message": "401 Not Authorized","error": 1}` 
+                        <br>**Content:** Account_User [[Multiple Model Response|Common-Conventions#Multiple-Model-Response]] | 
+| **Error Response**   | **Code:** 401<br>**Content:**`{"message": "401 Not Authorized","error": 1}`  |
  
 ### Example 1: INDEX Action from authenticated API consumer
 Request:
