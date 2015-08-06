@@ -1,5 +1,5 @@
 # Account User API
-This resource endpoint provides information concerning the authenticated user.  The endpoint is a proxy for manipulation of the [[Account User Model|Modules-Account-User#account-user-properties]] maintained by the backend.  As such, it is for authenticated users only.  The proper "token" must be included as the value of the header parameter *Authorization* (see [[User_Login API|Modules-Account-User-Login]]).  The API implements following HTTP actions:
+This resource endpoint provides information concerning the authenticated user.  The endpoint is a proxy for manipulation of the [[Account User Model|Modules-Account-User#account-user-properties]] maintained by the backend.  As such, it is for authenticated users only.  The proper "token" must be included as the value of the header parameter *Authorization* (see [[User_Login API|Modules-Account-User-Login]]).  The Account User API implements following HTTP actions:
 
 >1. [[INDEX|Modules-Account-User#index]]
 >  * **Get Current Authenticated User Information**
@@ -112,7 +112,10 @@ Implemented per [[POST Conventions|Home#post-and-put-conventions]]
 Request:
 
     POST https://www.gracecliniconline.com/account/User/3
-    Request Body: {
+  
+Request Body:
+
+     {
         "model":{
             "id": 3,
             "GivenName": "Jason",
@@ -189,7 +192,7 @@ Response:
 >* **TimeZone** `integer`
 >  * Id for user's chosen time zone
 >* **TzChoices** `object[]`
->  * Array of time zone objects.  Each time zone object formatted as follows:  {"idTZ":`integer`,"Name":`string`,"Display":`string`}.  The "Name" parameter is the name of the time zone.  The "Display" parameter is what presents to the user for selection.
+>  * Array of time zone objects.  Each time zone object formatted as follows:  {"idTZ":`integer`,"Name":`string`,"Display":`string`}.  The "idTZ" parameter is the primary key for the time zone record.  The "Name" parameter is the name of the time zone.  The "Display" parameter is what presents to the user for selection.
 >* **ReviewDue** `integer`
 >  * Next date account review is due
 >* **PercentComplete** `integer`
