@@ -31,11 +31,15 @@ The Account module contains Models and packages that deal with the user profile.
 1. [[User|Modules-Account-User]] - Account User API
   * [[User_Login|Modules-Account-User-Login]] - process user login action
   * [[User_Logout|Modules-Account-User-Logout]] - process user logout action
-1. [[Phone|Modules-Account-Phone]]
-1. [[Address|Modules-Account-Address]]
-1. [[Email|Modules-Account-Email]]
-1. [[Other Name|Modules-Account-OtherName]]
+  * [[User_OtherLogin|Modules-Account-User-OtherLogin]] - process user login action based on external web service
 1. [[PID|Modules-Account-PID]]
+1. [[SecretQuestion|Modules-Account-SecretQuestion]]
+1. [[PID|Modules-Account-Registration]]
+1. Item Package
+  1. [[Item_Phone|Modules-Account-Item_Phone]]
+  1. [[Item_Address|Modules-Account-Item_Address]]
+  1. [[Item_Email|Modules-Account-Item_Email]]
+  1. [[Item_OtherName|Modules-Account-Item_OtherName]]
 
 ### Member Module
 The Member module provides most of the Grace Clinic Online functionality.

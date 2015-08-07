@@ -1,14 +1,16 @@
-[[Home|Home]]
+[[Architecture Philosophy|Home]]
+* [[More Conventions|Common-Conventions]]
 
 [[GCO API Architecture|Architecture]]
 * [[Account Module|Architecture#account-module]]
   * [[User|Modules-Account-User]]
-  * [[Email|Modules-Account-Email]]
-  * [[Phone|Modules-Account-Phone]]
-  * [[Address|Modules-Account-Address]]
   * [[Secret|Modules-Account-Secret]]
-  * [[OtherName|Modules-Account-OtherName]]
   * [[PID|Modules-Account-PID]]
+  * Item Package
+    * [[Item_Email|Modules-Account-Item-Email]]
+    * [[Item_Address|Modules-Account-Item-Address]]
+    * [[Item_Phone|Modules-Account-Item-Phone]]
+    * [[Item_OtherName|Modules-Account-Item-OtherName]]
 
 * Member Module
   * coming soon

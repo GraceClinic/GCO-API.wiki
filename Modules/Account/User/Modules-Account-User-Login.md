@@ -1,12 +1,11 @@
 # Account User_Login Method API
-As with all API implementation of a resource method, this API only implements the POST action as defined below.  All other HTTP verbs are not allowed.
+This API services the Login method of the [[Account User API|Modules-Account-User]].  As with all API implementation of a [[model method|Home#model-methods-conventions]], this API only implements the POST action as defined below.  All other HTTP verbs are not allowed.
 
 |                      | Process User Login Action |
 | :---:                | :--- |
-| **URL**              | `/account/User_Login/:id` 
+| **URL**              | `/account/User_Login` 
 | **Method**           | POST |
 | **Scope**            | [[Guest|Architecture#authentication]] |
-| **URL Parameters**   | **Optional:**  `id=[integer]` - the primary key for the Account_User model 
 | **Request Body**     | {<br>"userName":`string`,<br> "password":`string`<br>}
 | **Success Response** | {<br>"token":`string`,<br>"model":`string`,<br>"error":`integer`,<br>"message":`string|string[]`<br>}
 
@@ -20,9 +19,9 @@ As with all API implementation of a resource method, this API only implements th
 **(Success Response Parameters)**
  
 >  * **token** `string`:  (Optional) If login successful, this is hashed string representing unique login.
->  * **model** `string`:  (Optional) If login successful, JSON representation of the [[Account User properties|Modules-Account-User-Model#properties]].
+>  * **model** `string`:  (Optional) If login successful, JSON representation of the [[Account User properties|Modules-Account-User#properties]].
 >  * **error** `integer`:  Error count
->  * **message** `string|string[]`:  (Optional) Any relevant messages (see [[Conventions|Common-Conventions#single-model-response]]).
+>  * **message** `string|string[]`:  (Optional) Any relevant messages (see [[More Conventions|Common-Conventions#single-model-response]]).
 
 ##Method Description
 
@@ -108,5 +107,5 @@ As with all API implementation of a resource method, this API only implements th
 
     {
         "error": 1,
-        "message": "Invalid Username\\/Email or Password!  3 attempts remaining before 5 minute lockout."
+        "message": "Invalid Username\\/Email or Password!"
     }

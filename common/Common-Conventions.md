@@ -1,7 +1,10 @@
-# Response Body Conventions
+# More Conventions
+In addition to conventions listed under the [[Architecture Philosophy|Home#architecture-philosophy]], the following sections explain other conventions followed within the GCO APIs.
+
+## Response Body Conventions
 Grace Clinic Online resource endpoints are typically proxies to the software models that service the endpoints.  Given this most endpoints' *Response Body* follow a standard convention.  The following explains those conventions.
 
-## Single Model Response
+### Single Model Response
 The format for the *Response Body* for most GCO API endpoints follows:
 
 {<br>
@@ -29,7 +32,7 @@ If "message" parameter contains an array, then each message element is a JSON st
  
  This allows for deterministic processing of the message(s) by the API consumer despite possible changes to the text of the message.
     
-## Multiple Model Response
+### Multiple Model Response
 The format for the INDEX action *Response Body* for most GCO API endpoints follows:
 
 {<br>

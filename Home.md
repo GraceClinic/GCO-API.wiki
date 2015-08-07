@@ -72,12 +72,12 @@ If the Model supports methods, the API provides a package named after the Model 
 
     {
         "model":{<<JSON Representation of Model>>}, 
-        "<<param1>>":<<value>>,
-        "<<param2>>":<<value>>,
+        <<param1>>:<<value>>,
+        <<param2>>:<<value>>,
         .
         .
         .
-        "<<paramX>>":<<value>>
+        <<paramX>>:<<value>>
     }
     
 If the "model" parameter is present, the API will return the "model" parameter in the response along with the "results" parameter which contains the data returned by the method, if applicable.  This allows the API to update the Model properties based on execution of the method, as applicable, and then service the method's return information.  If the "model" parameter is not present, the API creates an empty model, proceeds to execute the method, and does not include the "model" parameter in the response.  Aside from the POST operation, the other HTTP verbs are not implemented.  The typical response body for a Model method resource follows:
