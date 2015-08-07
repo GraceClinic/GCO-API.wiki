@@ -20,7 +20,7 @@ As as software object, the Account Item_Email model definition follows:
 >  * this model does not support any methods
 
 ## GET
-The `GET` action follows the [[GET and DELETE Conventions|Home#get-and-delete-conventions]]). This request will result in the specific email object requested if it belongs to the current authenticated user, otherwise the *Error Response* results.
+The `GET` action follows the [[GET and DELETE Conventions|Home#get-and-delete-conventions]]. This request will result in the specific email object requested if it belongs to the current authenticated user, otherwise the *Error Response* results.
  
 |  | Get Specific Email |
 | :---: | :--- |
