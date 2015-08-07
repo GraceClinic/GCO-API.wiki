@@ -77,7 +77,7 @@ The possible message objects returned in the [[Single Model Response|Common-Conv
     }
     
 ## INDEX
-The `INDEX` action follows the [[GET and DELETE Conventions|Home#get-and-delete-conventions]]).  This request will result in a list of email objects for the authenticated user dictated by the token in the header's Authorization parameter.
+The `INDEX` action follows the [[GET and DELETE Conventions|Home#get-and-delete-conventions]].  This request will result in a list of email objects for the authenticated user dictated by the token in the header's Authorization parameter.
 
 |  | Get Email List |
 | :---: | :--- |
