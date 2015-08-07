@@ -36,10 +36,10 @@ The Account module contains Models and packages that deal with the user profile.
 1. [[SecretQuestion|Modules-Account-SecretQuestion]]
 1. [[PID|Modules-Account-Registration]]
 1. Item Package
-  1. [[Item_Phone|Modules-Account-Item_Phone]]
-  1. [[Item_Address|Modules-Account-Item_Address]]
-  1. [[Item_Email|Modules-Account-Item_Email]]
-  1. [[Item_OtherName|Modules-Account-Item_OtherName]]
+  1. [[Item_Phone|Modules-Account-Item-Phone]]
+  1. [[Item_Address|Modules-Account-Item-Address]]
+  1. [[Item_Email|Modules-Account-Item-Email]]
+  1. [[Item_OtherName|Modules-Account-Item-OtherName]]
 
 ### Member Module
 The Member module provides most of the Grace Clinic Online functionality.
