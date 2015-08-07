@@ -1,5 +1,5 @@
 # Account User API
-This resource endpoint provides information concerning the authenticated user.  The endpoint is a proxy for manipulation of the [[Account User Model|Modules-Account-User#account-user-properties]] maintained by the backend.  As such, it is for authenticated users only.  The proper "token" must be included as the value of the header parameter *Authorization* (see [[User_Login API|Modules-Account-User-Login]]).  The Account User API implements following HTTP actions:
+This resource endpoint provides information concerning the authenticated user.  The endpoint is a proxy for manipulation of the [[Account User Model|Modules-Account-User#properties]] maintained by the backend.  As such, it is for authenticated users only.  The proper "token" must be included as the value of the header parameter *Authorization* (see [[User_Login API|Modules-Account-User-Login]]).  The Account User API implements following HTTP actions:
 
 >1. [[INDEX|Modules-Account-User#index]]
 >  * **Get Current Authenticated User Information**
@@ -12,6 +12,11 @@ This resource endpoint provides information concerning the authenticated user.  
 >1. PUT
 >  * Forbidden, update operation handled by POST action
 
+As as software object, the Account User object can be described as follows:
+
+>* [[Properties|Modules-Account-User#properties]]
+>* [[Methods|Modules-Account-User#method-apis
+
 ## INDEX
 The `INDEX` action typically returns an array of Models associated with the resource represented as JSON strings (see [[GET and DELETE Conventions|Home#get-and-delete-conventions]]).  In this case, the `INDEX` action only returns information for the current authenticated user.  In behaves as a `GET` action would behave.  
 
@@ -19,18 +24,19 @@ The `INDEX` action typically returns an array of Models associated with the reso
 | :---: | :--- |
 | **URL**              | `/account/User/` |
 | **Method**           | GET |
+| **Scope**            | [[Member|Architecture#authentication]] |
 | **Request Headers**  | **Authorization:** \<valid token string\> |
-| **Success Response** | [[Single Model Response|Common-Conventions#single-model-response]] containing [[Account User properties|Modules-Account-User#account-user-properties]] | 
+| **Success Response** | [[Single Model Response|Common-Conventions#single-model-response]] containing [[Account User properties|Modules-Account-User#properties]] | 
 | **Error Response**   | **Code:** 401<br>**Content:**`{"message": "401 Not Authorized","error": 1}`  |
  
 ### INDEX Example 1
 **INDEX Action from authenticated API consumer**
 
-Request:
+*Request:*
 
     GET https://www.gracecliniconline.com/account/User/
     
-Response:
+*Response:*
 
     {
         "model":{
@@ -80,11 +86,11 @@ Response:
 ### INDEX Example 2
 **INDEX Action from non-authenticated API consumer**
 
-Request:
+*Request:*
 
     GET https://www.gracecliniconline.com/account/User/
     
-Response:
+*Response:*
 
     {
       "message": "401 Not Authorized",
@@ -103,17 +109,17 @@ Implemented per [[POST Conventions|Home#post-and-put-conventions]]
 | **URL Parameters**   | **Optional:**  `id=[integer]` - the primary key for the Account_User model 
 | **Request Headers**  | **Authorization:** \<valid token string\> 
 | **Request Body**     | `{"model":<JSON string representing Account_User model>}`
-| **Success Response** | [[Single Model Response|Common-Conventions#single-model-response]] containing [[Account User properties|Modules-Account-User#account-user-properties]]  
+| **Success Response** | [[Single Model Response|Common-Conventions#single-model-response]] containing [[Account User properties|Modules-Account-User#properties]]  
 | **Error Response**   | **Code:** 401<br>**Content:**`{"message": "401 Not Authorized","error": 1}` 
 
 ### POST Example
 **POST Action from authenticated API consumer**
 
-Request:
+*Request:*
 
     POST https://www.gracecliniconline.com/account/User/3
   
-Request Body:
+*Request Body:*
 
      {
         "model":{
@@ -128,7 +134,7 @@ Request Body:
         }
     }
         
-Response:
+*Response:*
 
     {
         "error":0,
@@ -152,11 +158,11 @@ Deactivates user account and all associated records.  This does not result any d
 ### Example
 **DELETE Action from authenticated API consumer**
 
-Request:
+*Request:*
 
     DELETE https://www.gracecliniconline.com/account/User/3
         
-Response:
+*Response:*
 
     {
         "error":0,
@@ -165,7 +171,10 @@ Response:
     
 ***
 
-# Account User Properties
+# Account User Model
+This API is a resource endpoint serving the User model as controlled by the backend.  The following describes that model and provides links to its methods as available through associated API resources.
+
+## Properties
 
 >* **id** `integer`
 >  * Primary key for user id as stored in data source
@@ -205,3 +214,8 @@ Response:
 >  * Datetime of last user login
 >* **LastPwdChange** `datetime`
 >  * Datetime of last user password change event
+
+## Method APIs
+
+>* [[User_Login|Modules-Account-User-Login]]
+>* [[User_Logout|Modules-Account-User-Logout]]

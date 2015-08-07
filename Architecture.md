@@ -43,7 +43,12 @@ The Member module provides most of the Grace Clinic Online functionality.
 ***
 
 ## Authentication
-The GCO site utilizes token based authentication.  Upon successful authentication with the site (see [[User_Login|Modules-Account-User-Login]]), the response includes a "token".  This token must be included within the "Authentication" header of every request that services only authenticated users.
+The GCO site utilizes token based authentication.  Upon successful authentication with the site (see [[User_Login|Modules-Account-User-Login]]), the response includes a "token".  This token must be included within the header of all applicable request as the value of the "Authorization" parameter.
+
+In conjunction with the authentication token, each API resource limits access based on user role.  The GCO site supports 4 different roles:  *Guest, Member, Coach, and Admin*.  Each of these roles are successively accumulative.  *Guest* is the lowest level of access.  *Member* has all of *Guest* privilege plus additional.  *Coach* has all of *Member* privileges plus additional.  *Admin* has all of *Coach* privileges plus additional. Each API resource shows this access level as Scope.  If the user does not have the required role scope, the API will return the following Error Response:  
+    
+**Code:** `401` <br>
+**Content:**  `{"message": "401 Not Authorized","error": 1}`
 
 ***
 
