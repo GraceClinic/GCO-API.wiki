@@ -15,7 +15,7 @@ This resource endpoint provides information concerning the authenticated user.  
 As as software object, the Account User object can be described as follows:
 
 >* [[Properties|Modules-Account-User#properties]]
->* [[Methods|Modules-Account-User#method-apis
+>* [[Methods|Modules-Account-User#method-apis]]
 
 ## INDEX
 The `INDEX` action typically returns an array of Models associated with the resource represented as JSON strings (see [[GET and DELETE Conventions|Home#get-and-delete-conventions]]).  In this case, the `INDEX` action only returns information for the current authenticated user.  In behaves as a `GET` action would behave.  
